@@ -7,6 +7,8 @@ import json
 import math
 from pathlib import Path
 
+import matplotlib.dates as mdates
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
@@ -15,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data" / "processed" / "fred_monthly_processed.csv"
 TABLE_DIR = ROOT / "results" / "tables"
 LOG_DIR = ROOT / "results" / "logs"
+FIGURE_DIR = ROOT / "results" / "figures"
 
 LABELS = {
     "const": "常数项",
@@ -289,11 +292,61 @@ def save(table: pd.DataFrame, filename: str) -> None:
     table.to_csv(TABLE_DIR / filename, index=False, encoding="utf-8-sig")
 
 
+def save_inflation_figure(data: pd.DataFrame) -> None:
+    figure, axis = plt.subplots(figsize=(11, 6.2), dpi=160)
+    axis.plot(
+        data["date"],
+        data["inflation"],
+        color="#a63d4a",
+        linewidth=2.2,
+        label="Headline CPI inflation",
+    )
+    axis.plot(
+        data["date"],
+        data["core_inflation"],
+        color="#1f557a",
+        linewidth=2.2,
+        label="Core CPI inflation",
+    )
+    axis.axvspan(
+        pd.Timestamp("2020-03-01"),
+        pd.Timestamp("2021-06-01"),
+        color="#d8dde3",
+        alpha=0.55,
+        linewidth=0,
+    )
+    axis.set_title(
+        "U.S. headline and core CPI inflation",
+        loc="left",
+        fontsize=18,
+        fontweight="bold",
+        color="#13243a",
+        pad=16,
+    )
+    axis.set_ylabel("Year-over-year change (%)", color="#344150")
+    axis.xaxis.set_major_locator(mdates.YearLocator(4))
+    axis.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+    axis.grid(axis="y", color="#d8dee5", linewidth=0.8)
+    axis.grid(axis="x", visible=False)
+    axis.spines[["top", "right"]].set_visible(False)
+    axis.spines[["left", "bottom"]].set_color("#9aa6b2")
+    axis.legend(frameon=False, loc="upper left", ncol=2)
+    figure.tight_layout()
+    figure.savefig(
+        FIGURE_DIR / "headline_core_inflation_trend.png",
+        bbox_inches="tight",
+        facecolor="white",
+    )
+    plt.close(figure)
+
+
 def main() -> None:
     TABLE_DIR.mkdir(parents=True, exist_ok=True)
     LOG_DIR.mkdir(parents=True, exist_ok=True)
+    FIGURE_DIR.mkdir(parents=True, exist_ok=True)
 
     data = pd.read_csv(DATA_FILE, parse_dates=["date"]).sort_values("date")
+    save_inflation_figure(data)
     for lag in range(4, 7):
         data[f"inflation_l{lag}"] = data["inflation"].shift(lag)
     data["inflation_change"] = data["inflation"] - data["inflation"].shift(1)

@@ -4,6 +4,10 @@
 
 This individual course project examines monthly U.S. inflation dynamics with Federal Reserve Economic Data. The reproducible workflow combines an autoregressive inflation model with monetary, labor-market, energy-price, and real-activity indicators and tests whether the main conclusions survive alternative specifications.
 
+![U.S. headline and core CPI inflation from 2001 to 2026](results/figures/headline_core_inflation_trend.png)
+
+*Headline inflation moved more sharply than core inflation, particularly around the pandemic-era shock. The regression analysis below tests persistence and conditional associations rather than treating the chart as causal evidence.*
+
 ## Research design
 
 - **Outcome:** year-over-year CPI inflation.
@@ -43,6 +47,7 @@ data/processed/  harmonized monthly data and source audit
 data/final/      analysis sample
 results/tables/  descriptive, diagnostic, baseline, and robustness results
 results/logs/    machine-readable analysis summary
+results/figures/ reproducible trend figure
 ```
 
 Series identifiers and source provenance are recorded in `data/processed/data_source_audit.csv`.
