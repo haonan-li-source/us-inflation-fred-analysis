@@ -52,3 +52,11 @@ results/figures/ reproducible trend figure
 
 Series identifiers and source provenance are recorded in `data/processed/data_source_audit.csv`.
 
+## Project materials
+
+- [Full course paper — Chinese original, public copy](report/us-inflation-course-paper-zh-public.pdf) (16 pages). The paper is in Chinese because it was submitted for a Chinese university course; the student identification number was redacted for privacy.
+- [Baseline regression table](results/tables/table_baseline_regression.csv)
+- [Robustness checks](results/tables/table_robustness.csv)
+- [Model diagnostics](results/tables/table_diagnostics.csv)
+- [Sensitivity and lag-selection results](results/tables/table_sensitivity_and_lag_selection.csv)
+

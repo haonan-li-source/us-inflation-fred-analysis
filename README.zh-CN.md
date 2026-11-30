@@ -38,3 +38,11 @@ python run_all.py
 
 命令会重建处理后数据、最终样本、来源审计、回归结果、诊断和稳健性表格。序列编号和来源记录在 `data/processed/data_source_audit.csv`。
 
+## 项目材料
+
+- [完整课程论文——中文原件公开版](report/us-inflation-course-paper-zh-public.pdf)（16 页）：公开版仅遮盖学号，正文和结果均予保留。
+- [基准回归结果](results/tables/table_baseline_regression.csv)
+- [稳健性检验](results/tables/table_robustness.csv)
+- [模型诊断](results/tables/table_diagnostics.csv)
+- [敏感性分析与滞后阶数选择](results/tables/table_sensitivity_and_lag_selection.csv)
+
