@@ -40,7 +40,8 @@ python run_all.py
 
 ## 项目材料
 
-- [完整课程论文——中文原件公开版](report/us-inflation-course-paper-zh-public.pdf)（16 页）：公开版仅遮盖学号，正文和结果均予保留。
+- [完整课程论文——国际审阅英文译本](report/us-inflation-course-paper-en.pdf)：保留原论文的研究设计、数值结果、表格、图形、限定条件、参考文献与作者信息，并在首页明确说明译本性质。
+- [完整课程论文——官方中文原件公开版](report/us-inflation-course-paper-zh-public.pdf)（16 页）：公开版仅遮盖学号；中文文件仍为正式课程提交版本。
 - [基准回归结果](results/tables/table_baseline_regression.csv)
 - [稳健性检验](results/tables/table_robustness.csv)
 - [模型诊断](results/tables/table_diagnostics.csv)
