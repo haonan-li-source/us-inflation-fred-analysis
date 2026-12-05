@@ -54,7 +54,7 @@ Series identifiers and source provenance are recorded in `data/processed/data_so
 
 ## Project materials
 
-- [Full course paper — English translation for international review](report/us-inflation-course-paper-en.pdf). This translation preserves the study design, numerical results, tables, figures, qualifications, references, and authorship of the original submission.
+- [Full course paper — English translation (read PDF)](https://haonan-li-source.github.io/lihaonan.github.io/assets/papers/us-inflation-course-paper-en.pdf). This translation preserves the study design, numerical results, tables, figures, qualifications, references, and authorship of the original submission.
 - [Full course paper — official Chinese original, public copy](report/us-inflation-course-paper-zh-public.pdf) (16 pages). The student identification number was redacted for privacy. The Chinese document remains the official course submission.
 - [Baseline regression table](results/tables/table_baseline_regression.csv)
 - [Robustness checks](results/tables/table_robustness.csv)
