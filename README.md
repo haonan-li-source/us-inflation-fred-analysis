@@ -2,6 +2,8 @@
 
 # U.S. Inflation and Macroeconomic Factors
 
+[Read the course paper in English](https://haonan-li-source.github.io/lihaonan.github.io/assets/papers/us-inflation-course-paper-en.pdf) · [Chinese original](https://haonan-li-source.github.io/lihaonan.github.io/assets/papers/us-inflation-course-paper-zh-public.pdf)
+
 This individual course project examines monthly U.S. inflation dynamics with Federal Reserve Economic Data. The reproducible workflow combines an autoregressive inflation model with monetary, labor-market, energy-price, and real-activity indicators and tests whether the main conclusions survive alternative specifications.
 
 ![U.S. headline and core CPI inflation from 2001 to 2026](results/figures/headline_core_inflation_trend.png)
@@ -54,8 +56,8 @@ Series identifiers and source provenance are recorded in `data/processed/data_so
 
 ## Project materials
 
-- [Full course paper — English translation (read PDF)](https://haonan-li-source.github.io/lihaonan.github.io/assets/papers/us-inflation-course-paper-en.pdf). This translation preserves the study design, numerical results, tables, figures, qualifications, references, and authorship of the original submission.
-- [Full course paper — official Chinese original, public copy](report/us-inflation-course-paper-zh-public.pdf) (16 pages). The student identification number was redacted for privacy. The Chinese document remains the official course submission.
+The Chinese original is the official submission. The English translation is provided for international review.
+
 - [Baseline regression table](results/tables/table_baseline_regression.csv)
 - [Robustness checks](results/tables/table_robustness.csv)
 - [Model diagnostics](results/tables/table_diagnostics.csv)

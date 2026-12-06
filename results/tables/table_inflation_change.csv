@@ -1,17 +1,17 @@
-﻿变量,基准模型,通胀变化量
-联邦基金利率(-1),0.006,0.002
+﻿Variable,Baseline model,Change in inflation
+Federal funds rate (lag 1),0.006,0.002
 ,(0.022),(0.015)
-失业率(-1),-0.012,0.011
+Unemployment rate (lag 1),-0.012,0.011
 ,(0.018),(0.015)
-M2增速(-1),0.012**,0.015**
+M2 growth (lag 1),0.012**,0.015**
 ,(0.006),(0.006)
-油价增速(-1),0.005***,0.001
+WTI oil price growth (lag 1),0.005***,0.001
 ,(0.001),(0.001)
-工业生产增速(-1),0.004,0.008
+Industrial production growth (lag 1),0.004,0.008
 ,(0.009),(0.011)
-疫情后虚拟变量,0.238***,0.036
+March 2020 onward indicator,0.238***,0.036
 ,(0.079),(0.057)
-观测值,298,296
+Observations,298,296
 R²,0.955,0.262
-调整R²,0.953,0.239
-DW统计量,1.921,1.982
+Adjusted R²,0.953,0.239
+Durbin-Watson statistic,1.921,1.982

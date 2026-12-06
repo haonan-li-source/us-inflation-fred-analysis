@@ -1,8 +1,8 @@
-﻿变量,ADF统计量,滞后阶数,5%临界值,结论
-CPI同比通胀率,-1.972,12,-2.87,未拒绝单位根
-核心CPI同比通胀率,-1.961,12,-2.87,未拒绝单位根
-联邦基金利率(-1),-3.733,5,-2.87,平稳
-失业率(-1),-2.988,0,-2.87,平稳
-M2增速(-1),-2.783,12,-2.87,未拒绝单位根
-油价增速(-1),-3.332,12,-2.87,平稳
-工业生产增速(-1),-3.801,12,-2.87,平稳
+﻿Variable,ADF statistic,Lag order,5% critical value,Interpretation
+CPI inflation (YoY),-1.972,12,-2.87,Fail to reject unit root
+Core CPI inflation (YoY),-1.961,12,-2.87,Fail to reject unit root
+Federal funds rate (lag 1),-3.733,5,-2.87,Reject unit root
+Unemployment rate (lag 1),-2.988,0,-2.87,Reject unit root
+M2 growth (lag 1),-2.783,12,-2.87,Fail to reject unit root
+WTI oil price growth (lag 1),-3.332,12,-2.87,Reject unit root
+Industrial production growth (lag 1),-3.801,12,-2.87,Reject unit root

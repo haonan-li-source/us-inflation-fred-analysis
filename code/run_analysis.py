@@ -20,21 +20,23 @@ LOG_DIR = ROOT / "results" / "logs"
 FIGURE_DIR = ROOT / "results" / "figures"
 
 LABELS = {
-    "const": "常数项",
-    "inflation_l1": "滞后通胀率",
-    "inflation_l2": "滞后通胀率(2)",
-    "inflation_l3": "滞后通胀率(3)",
-    "core_inflation_l1": "滞后核心通胀率",
-    "core_inflation_l2": "滞后核心通胀率(2)",
-    "core_inflation_l3": "滞后核心通胀率(3)",
-    "fedfunds_l1": "联邦基金利率(-1)",
-    "unrate_l1": "失业率(-1)",
-    "m2_growth_l1": "M2增速(-1)",
-    "oil_growth_l1": "油价增速(-1)",
-    "indpro_growth_l1": "工业生产增速(-1)",
-    "post_covid": "疫情后虚拟变量",
-    "fedfunds_l1_post": "利率×疫情后",
-    "oil_growth_l1_post": "油价增速×疫情后",
+    "const": "Intercept",
+    "inflation": "CPI inflation (YoY)",
+    "core_inflation": "Core CPI inflation (YoY)",
+    "inflation_l1": "CPI inflation (lag 1)",
+    "inflation_l2": "CPI inflation (lag 2)",
+    "inflation_l3": "CPI inflation (lag 3)",
+    "core_inflation_l1": "Core CPI inflation (lag 1)",
+    "core_inflation_l2": "Core CPI inflation (lag 2)",
+    "core_inflation_l3": "Core CPI inflation (lag 3)",
+    "fedfunds_l1": "Federal funds rate (lag 1)",
+    "unrate_l1": "Unemployment rate (lag 1)",
+    "m2_growth_l1": "M2 growth (lag 1)",
+    "oil_growth_l1": "WTI oil price growth (lag 1)",
+    "indpro_growth_l1": "Industrial production growth (lag 1)",
+    "post_covid": "March 2020 onward indicator",
+    "fedfunds_l1_post": "Fed funds rate (lag 1) × March 2020 onward",
+    "oil_growth_l1_post": "WTI oil price growth (lag 1) × March 2020 onward",
 }
 
 
@@ -158,19 +160,19 @@ def standard_error(result: dict, name: str) -> str:
 def regression_table(models: dict[str, dict], variables: list[str]) -> pd.DataFrame:
     rows = []
     for variable in variables:
-        coef_row = {"变量": LABELS[variable]}
-        se_row = {"变量": ""}
+        coef_row = {"Variable": LABELS[variable]}
+        se_row = {"Variable": ""}
         for model_name, result in models.items():
             coef_row[model_name] = coefficient(result, variable)
             se_row[model_name] = standard_error(result, variable)
         rows.extend([coef_row, se_row])
     for key, label in [
-        ("n", "观测值"),
+        ("n", "Observations"),
         ("r2", "R²"),
-        ("adj_r2", "调整R²"),
-        ("dw", "DW统计量"),
+        ("adj_r2", "Adjusted R²"),
+        ("dw", "Durbin-Watson statistic"),
     ]:
-        row = {"变量": label}
+        row = {"Variable": label}
         for model_name, result in models.items():
             row[model_name] = (
                 str(result[key]) if key == "n" else f"{result[key]:.3f}"
@@ -218,10 +220,10 @@ def adf_select(series: pd.Series, max_lags: int = 12) -> dict:
     statistic = float(beta[1] / math.sqrt(covariance[1, 1]))
     critical = -2.87
     return {
-        "ADF统计量": statistic,
-        "滞后阶数": lag_order,
-        "5%临界值": critical,
-        "结论": "平稳" if statistic < critical else "未拒绝单位根",
+        "ADF statistic": statistic,
+        "Lag order": lag_order,
+        "5% critical value": critical,
+        "Interpretation": "Reject unit root" if statistic < critical else "Fail to reject unit root",
     }
 
 
@@ -367,22 +369,16 @@ def main() -> None:
     ).T.reset_index()
     descriptive = descriptive.rename(
         columns={
-            "index": "变量",
+            "index": "Variable",
             "count": "N",
-            "mean": "均值",
-            "std": "标准差",
-            "min": "最小值",
-            "50%": "中位数",
-            "max": "最大值",
+            "mean": "Mean",
+            "std": "Std. dev.",
+            "min": "Minimum",
+            "50%": "Median",
+            "max": "Maximum",
         }
-    )[["变量", "N", "均值", "标准差", "最小值", "中位数", "最大值"]]
-    descriptive["变量"] = descriptive["变量"].map(
-        {
-            "inflation": "CPI同比通胀率",
-            "core_inflation": "核心CPI同比通胀率",
-            **{key: value for key, value in LABELS.items()},
-        }
-    )
+    )[["Variable", "N", "Mean", "Std. dev.", "Minimum", "Median", "Maximum"]]
+    descriptive["Variable"] = descriptive["Variable"].map(LABELS)
     save(descriptive.round(3), "table_descriptive.csv")
 
     correlation = data[
@@ -395,10 +391,7 @@ def main() -> None:
             "indpro_growth_l1",
         ]
     ].corr()
-    correlation.index = [LABELS.get(name, "CPI同比通胀率") for name in correlation.index]
-    correlation.columns = [
-        LABELS.get(name, "CPI同比通胀率") for name in correlation.columns
-    ]
+    correlation = correlation.rename(index=LABELS, columns=LABELS)
     correlation.to_csv(
         TABLE_DIR / "table_correlation.csv",
         encoding="utf-8-sig",
@@ -408,13 +401,10 @@ def main() -> None:
     adf_rows = []
     for variable in descriptive_variables:
         result = adf_select(data[variable])
-        result["变量"] = LABELS.get(
-            variable,
-            "CPI同比通胀率" if variable == "inflation" else "核心CPI同比通胀率",
-        )
+        result["Variable"] = LABELS[variable]
         adf_rows.append(result)
     adf = pd.DataFrame(adf_rows)[
-        ["变量", "ADF统计量", "滞后阶数", "5%临界值", "结论"]
+        ["Variable", "ADF statistic", "Lag order", "5% critical value", "Interpretation"]
     ]
     save(adf.round(3), "table_adf.csv")
 
@@ -437,12 +427,12 @@ def main() -> None:
 
     common_dates = set(data[["date", "inflation"] + base_x].dropna()["date"])
     models = {
-        "简化动态模型": ols_hac(
+        "Reduced dynamic model": ols_hac(
             data.loc[data["date"].isin(common_dates)], "inflation", simplified_x
         ),
-        "完整AR(3)模型": ols_hac(data, "inflation", full_x),
-        "基准模型": ols_hac(data, "inflation", base_x),
-        "疫情后交互模型": ols_hac(data, "inflation", extended_x),
+        "Full AR(3) model": ols_hac(data, "inflation", full_x),
+        "Baseline model": ols_hac(data, "inflation", base_x),
+        "March 2020 onward interaction model": ols_hac(data, "inflation", extended_x),
     }
     baseline_variables = [
         "const",
@@ -458,7 +448,7 @@ def main() -> None:
         regression_table(models, baseline_variables),
         "table_baseline_regression.csv",
     )
-    base = models["基准模型"]
+    base = models["Baseline model"]
 
     non_ar = structural + ["post_covid"]
     x_no_constant = base["data"][base_x].to_numpy(float)
@@ -477,15 +467,15 @@ def main() -> None:
 
     diagnostics = pd.DataFrame(
         [
-            ["Durbin-Watson", base["dw"], np.nan, "接近2，一阶残差相关较弱"],
-            ["Ljung-Box(12)", lb_q, lb_p, "拒绝无序列相关原假设"],
-            ["Breusch-Pagan", bp_lm, bp_p, "检验同方差原假设"],
-            ["White", white_lm, white_p, "检验同方差原假设"],
-            ["残差ADF", residual_adf["ADF统计量"], np.nan, residual_adf["结论"]],
-            ["Jarque-Bera", jb, jb_p, "检验残差正态性"],
-            ["最大VIF（非AR项）", vif_max(data, non_ar), np.nan, "未显示严重多重共线性"],
+            ["Durbin-Watson", base["dw"], np.nan, "Near 2, indicating weak first-order residual correlation"],
+            ["Ljung-Box(12)", lb_q, lb_p, "Reject the null of no serial correlation"],
+            ["Breusch-Pagan", bp_lm, bp_p, "Tests the null of constant variance"],
+            ["White", white_lm, white_p, "Tests the null of constant variance"],
+            ["Residual ADF", residual_adf["ADF statistic"], np.nan, residual_adf["Interpretation"]],
+            ["Jarque-Bera", jb, jb_p, "Tests residual normality"],
+            ["Maximum VIF (non-AR terms)", vif_max(data, non_ar), np.nan, "No evidence of severe multicollinearity"],
         ],
-        columns=["检验", "统计量", "近似p值", "结论"],
+        columns=["Test", "Statistic", "Approximate p-value", "Interpretation"],
     )
     save(diagnostics.round(4), "table_diagnostics.csv")
 
@@ -497,8 +487,8 @@ def main() -> None:
         "post_covid",
     ]
     robustness = {
-        "核心CPI": ols_hac(data, "core_inflation", core_x),
-        "剔除疫情冲击期": ols_hac(
+        "Core CPI": ols_hac(data, "core_inflation", core_x),
+        "Excluding the pandemic shock period": ols_hac(
             data.loc[
                 (data["date"] < "2020-03-01")
                 | (data["date"] > "2021-06-01")
@@ -506,7 +496,7 @@ def main() -> None:
             "inflation",
             base_x,
         ),
-        "仅2008年后": ols_hac(
+        "2008 onward sample": ols_hac(
             data.loc[data["date"] >= "2008-01-01"], "inflation", base_x
         ),
     }
@@ -531,15 +521,15 @@ def main() -> None:
         result = ols_hac(data, "inflation", base_x, bandwidth)
         sensitivity_rows.append(
             {
-                "检验类别": "HAC带宽",
-                "设定": f"HAC({bandwidth})",
-                "M2增速(-1)": coefficient(result, "m2_growth_l1"),
-                "油价增速(-1)": coefficient(result, "oil_growth_l1"),
-                "疫情后虚拟变量": coefficient(result, "post_covid"),
+                "Check": "HAC bandwidth",
+                "Specification": f"HAC({bandwidth})",
+                "M2 growth (lag 1)": coefficient(result, "m2_growth_l1"),
+                "WTI oil price growth (lag 1)": coefficient(result, "oil_growth_l1"),
+                "March 2020 onward indicator": coefficient(result, "post_covid"),
                 "AIC": "",
                 "BIC": "",
-                "DW统计量": f"{result['dw']:.3f}",
-                "观测值": result["n"],
+                "Durbin-Watson statistic": f"{result['dw']:.3f}",
+                "Observations": result["n"],
             }
         )
 
@@ -561,15 +551,15 @@ def main() -> None:
         aic, bic = information_criteria(result)
         sensitivity_rows.append(
             {
-                "检验类别": "动态阶数",
-                "设定": f"AR({lag_order})",
-                "M2增速(-1)": coefficient(result, "m2_growth_l1"),
-                "油价增速(-1)": coefficient(result, "oil_growth_l1"),
-                "疫情后虚拟变量": coefficient(result, "post_covid"),
+                "Check": "Autoregressive order",
+                "Specification": f"AR({lag_order})",
+                "M2 growth (lag 1)": coefficient(result, "m2_growth_l1"),
+                "WTI oil price growth (lag 1)": coefficient(result, "oil_growth_l1"),
+                "March 2020 onward indicator": coefficient(result, "post_covid"),
                 "AIC": f"{aic:.3f}",
                 "BIC": f"{bic:.3f}",
-                "DW统计量": f"{result['dw']:.3f}",
-                "观测值": result["n"],
+                "Durbin-Watson statistic": f"{result['dw']:.3f}",
+                "Observations": result["n"],
             }
         )
     save(pd.DataFrame(sensitivity_rows), "table_sensitivity_and_lag_selection.csv")
@@ -582,8 +572,8 @@ def main() -> None:
         "post_covid",
     ]
     change_models = {
-        "基准模型": base,
-        "通胀变化量": ols_hac(data, "inflation_change", change_x),
+        "Baseline model": base,
+        "Change in inflation": ols_hac(data, "inflation_change", change_x),
     }
     save(
         regression_table(
@@ -595,10 +585,10 @@ def main() -> None:
 
     stage_x = ar3 + structural
     stage_models = {
-        "疫情前样本": ols_hac(
+        "Pre-pandemic sample": ols_hac(
             data.loc[data["date"] < "2020-03-01"], "inflation", stage_x
         ),
-        "疫情后样本": ols_hac(
+        "Pandemic-era sample": ols_hac(
             data.loc[data["date"] >= "2020-03-01"], "inflation", stage_x
         ),
     }
@@ -615,7 +605,7 @@ def main() -> None:
         "durbin_watson": base["dw"],
         "hac_bandwidth": 12,
         "selected_ar_order": 3,
-        "residual_adf": residual_adf["ADF统计量"],
+        "residual_adf": residual_adf["ADF statistic"],
         "ljung_box_12": lb_q,
     }
     (LOG_DIR / "analysis_summary.json").write_text(

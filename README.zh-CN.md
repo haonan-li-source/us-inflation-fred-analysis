@@ -2,6 +2,8 @@
 
 # 美国通胀与宏观经济因素
 
+[课程论文中文原稿](https://haonan-li-source.github.io/lihaonan.github.io/assets/papers/us-inflation-course-paper-zh-public.pdf) · [英文译本](https://haonan-li-source.github.io/lihaonan.github.io/assets/papers/us-inflation-course-paper-en.pdf)
+
 本个人课程项目使用 Federal Reserve Economic Data 分析美国月度通胀动态。可复现流程将自回归通胀模型与货币、劳动力市场、能源价格和实际经济活动指标结合，并通过多种稳健性设定检验主要结论。
 
 ![2001 至 2026 年美国总体与核心 CPI 同比通胀率](results/figures/headline_core_inflation_trend.png)
@@ -40,8 +42,8 @@ python run_all.py
 
 ## 项目材料
 
-- [在线阅读完整课程论文英文译本（PDF）](https://haonan-li-source.github.io/lihaonan.github.io/assets/papers/us-inflation-course-paper-en.pdf)：保留原论文的研究设计、数值结果、表格、图形、限定条件、参考文献与作者信息，并在首页明确说明译本性质。
-- [完整课程论文——官方中文原件公开版](report/us-inflation-course-paper-zh-public.pdf)（16 页）：公开版仅遮盖学号；中文文件仍为正式课程提交版本。
+中文稿为正式课程提交版本，英文译本供国际审阅。
+
 - [基准回归结果](results/tables/table_baseline_regression.csv)
 - [稳健性检验](results/tables/table_robustness.csv)
 - [模型诊断](results/tables/table_diagnostics.csv)

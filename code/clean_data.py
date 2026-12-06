@@ -13,13 +13,13 @@ PROCESSED_DIR = ROOT / "data" / "processed"
 FINAL_DIR = ROOT / "data" / "final"
 
 SERIES_META = {
-    "CPIAUCSL": ("居民消费价格指数", "U.S. Bureau of Labor Statistics"),
-    "CPILFESL": ("核心居民消费价格指数", "U.S. Bureau of Labor Statistics"),
-    "FEDFUNDS": ("联邦基金有效利率", "Board of Governors of the Federal Reserve System"),
-    "UNRATE": ("失业率", "U.S. Bureau of Labor Statistics"),
-    "M2SL": ("M2货币存量", "Board of Governors of the Federal Reserve System"),
-    "MCOILWTICO": ("WTI原油价格", "U.S. Energy Information Administration"),
-    "INDPRO": ("工业生产指数", "Board of Governors of the Federal Reserve System"),
+    "CPIAUCSL": ("Consumer Price Index", "U.S. Bureau of Labor Statistics"),
+    "CPILFESL": ("Core Consumer Price Index", "U.S. Bureau of Labor Statistics"),
+    "FEDFUNDS": ("Effective federal funds rate", "Board of Governors of the Federal Reserve System"),
+    "UNRATE": ("Unemployment rate", "U.S. Bureau of Labor Statistics"),
+    "M2SL": ("M2 money stock", "Board of Governors of the Federal Reserve System"),
+    "MCOILWTICO": ("WTI crude oil price", "U.S. Energy Information Administration"),
+    "INDPRO": ("Industrial Production Index", "Board of Governors of the Federal Reserve System"),
 }
 
 
@@ -135,14 +135,14 @@ def main() -> None:
         valid = raw[["date", code]].dropna()
         audit_rows.append(
             {
-                "FRED代码": code,
-                "变量": label,
-                "起始日期": valid["date"].min().date().isoformat(),
-                "结束日期": valid["date"].max().date().isoformat(),
-                "观测数": len(valid),
-                "原始机构": source,
-                "网址": f"https://fred.stlouisfed.org/series/{code}",
-                "访问日期": "2026-06-16",
+                "FRED series ID": code,
+                "Variable": label,
+                "Start date": valid["date"].min().date().isoformat(),
+                "End date": valid["date"].max().date().isoformat(),
+                "Observations": len(valid),
+                "Source agency": source,
+                "Series URL": f"https://fred.stlouisfed.org/series/{code}",
+                "Access date": "2026-06-16",
             }
         )
     pd.DataFrame(audit_rows).to_csv(

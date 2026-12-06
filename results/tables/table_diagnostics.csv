@@ -1,8 +1,8 @@
-﻿检验,统计量,近似p值,结论
-Durbin-Watson,1.9209,,接近2，一阶残差相关较弱
-Ljung-Box(12),98.4016,0.0,拒绝无序列相关原假设
-Breusch-Pagan,14.1615,0.116,检验同方差原假设
-White,33.1412,0.0161,检验同方差原假设
-残差ADF,-7.6454,,平稳
-Jarque-Bera,182.1566,0.0,检验残差正态性
-最大VIF（非AR项）,2.0012,,未显示严重多重共线性
+﻿Test,Statistic,Approximate p-value,Interpretation
+Durbin-Watson,1.9209,,"Near 2, indicating weak first-order residual correlation"
+Ljung-Box(12),98.4016,0.0,Reject the null of no serial correlation
+Breusch-Pagan,14.1615,0.116,Tests the null of constant variance
+White,33.1412,0.0161,Tests the null of constant variance
+Residual ADF,-7.6454,,Reject unit root
+Jarque-Bera,182.1566,0.0,Tests residual normality
+Maximum VIF (non-AR terms),2.0012,,No evidence of severe multicollinearity
