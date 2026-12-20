@@ -2,7 +2,7 @@
 
 # 美国通胀与宏观经济因素
 
-[课程论文中文原稿](https://haonan-li-source.github.io/lihaonan.github.io/assets/papers/us-inflation-course-paper-zh-public.pdf) · [英文译本](https://haonan-li-source.github.io/lihaonan.github.io/assets/papers/us-inflation-course-paper-en.pdf)
+[美国通胀分析课程论文（中文原稿）](https://haonan-li-source.github.io/lihaonan.github.io/assets/papers/us-inflation-course-paper-zh-public.pdf) · [美国通胀分析课程论文（英文译版）](https://haonan-li-source.github.io/lihaonan.github.io/assets/papers/us-inflation-course-paper-en.pdf)
 
 本个人课程项目使用 Federal Reserve Economic Data 分析美国月度通胀动态。可复现流程将自回归通胀模型与货币、劳动力市场、能源价格和实际经济活动指标结合，并通过多种稳健性设定检验主要结论。
 

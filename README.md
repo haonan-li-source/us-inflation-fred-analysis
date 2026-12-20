@@ -2,7 +2,7 @@
 
 # U.S. Inflation and Macroeconomic Factors
 
-[Read the course paper in English](https://haonan-li-source.github.io/lihaonan.github.io/assets/papers/us-inflation-course-paper-en.pdf) · [Chinese original](https://haonan-li-source.github.io/lihaonan.github.io/assets/papers/us-inflation-course-paper-zh-public.pdf)
+[U.S. Inflation Analysis Paper (English translation, PDF)](https://haonan-li-source.github.io/lihaonan.github.io/assets/papers/us-inflation-course-paper-en.pdf) · [U.S. Inflation Analysis Paper (Chinese original, PDF)](https://haonan-li-source.github.io/lihaonan.github.io/assets/papers/us-inflation-course-paper-zh-public.pdf)
 
 This individual course project examines monthly U.S. inflation dynamics with Federal Reserve Economic Data. The reproducible workflow combines an autoregressive inflation model with monetary, labor-market, energy-price, and real-activity indicators and tests whether the main conclusions survive alternative specifications.
 
